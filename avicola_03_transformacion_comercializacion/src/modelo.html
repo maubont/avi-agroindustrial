@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Simulador financiero · AV-3</title>
+  <!-- AV3:CSS -->
+  <style>
+    .model-nav, .model-actions, .scenario-options { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+    .model-intro { padding-block: clamp(2rem, 5vw, 4.5rem) 1.5rem; }
+    .model-intro h1 { max-width: 18ch; margin-block: .45rem .8rem; }
+    .model-intro p { max-width: 66ch; }
+    .scenario-toolbar { display: flex; align-items: start; justify-content: space-between; gap: .9rem 1.5rem; flex-wrap: wrap; margin-block: 1.35rem 0; }
+    .scenario-toolbar p { margin-block: .4rem 0; font-size: .91rem; }
+    .scenario-toolbar .btn[aria-pressed="true"] { background: #25473b; border-color: #25473b; color: #fff; }
+    .model-section { margin-block: clamp(1rem, 4vw, 3rem); scroll-margin-top: 7rem; }
+    .model-section h3 { margin-block: 0 .65rem; }
+    .model-overview .metric strong { display: block; font-variant-numeric: tabular-nums; }
+    .model-overview .metric small { display: block; line-height: 1.35; }
+    .model-form { display: grid; gap: 1rem; }
+    .model-form fieldset { min-inline-size: 0; margin: 0; }
+    .model-form fieldset:not(.panel) { border: 0; padding: 0; }
+    .model-form legend { margin-block-end: .8rem; font-weight: 700; font-size: 1.08rem; }
+    .model-form summary { cursor: pointer; font-weight: 750; }
+    .model-form details[open] > summary { margin-block-end: 1rem; }
+    .model-form .field label { display: block; margin-block-end: .25rem; }
+    .model-form .field[hidden] { display: none; }
+    .model-form input, .model-form select { min-height: 2.55rem; width: 100%; background: #fffdfa; color: #20342d; border: 1px solid #b9c0b4; border-radius: .45rem; padding: .5rem .65rem; font: inherit; }
+    .model-form input[aria-invalid="true"] { border: 2px solid #a2382c; }
+    .model-form :focus-visible, .model-actions :focus-visible, .scenario-options :focus-visible { outline: 3px solid #a97827; outline-offset: 2px; }
+    .model-form .table-wrap { margin-block: .65rem 1.15rem; }
+    .model-form :is(td, th):has(input) { min-width: 6rem; }
+    .model-form .recipe-cell { min-width: 5.3rem; }
+    .model-form .ramp-grid { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(auto-fit,minmax(5.5rem,1fr)); }
+    .field-hint { display: block; margin-top: .25rem; line-height: 1.35; font-size: .78rem; }
+    .table-wrap[data-scroll] { overflow-x: auto; }
+    .table-wrap table { min-width: max-content; width: 100%; font-variant-numeric: tabular-nums; }
+    .table-wrap :is(td, th) { text-align: end; padding: .57rem .7rem; }
+    .table-wrap tr > :first-child { text-align: start; }
+    .table-wrap tbody tr:nth-child(even) { background: #efece466; }
+    .table-wrap tfoot { font-weight: 650; }
+    .model-caption { font-size: .88rem; line-height: 1.5; }
+    .bar-track.model-bar { overflow: hidden; background: #e7e6d9; min-height: .85rem; border-radius: .4rem; }
+    .model-bar .bar-fill { display: block; height: .85rem; background: #3c6553; }
+    .model-bar .bar-fill.is-negative { background: #a94c3d; }
+    .cash-bars { display: grid; gap: .45rem; margin-block: 1.1rem; }
+    .cash-row { display: grid; grid-template-columns: 4.4rem minmax(2.5rem, 1fr) minmax(5.75rem, auto); gap: .55rem; align-items: center; font-size: .83rem; }
+    .cash-row > :last-child { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .model-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.1rem; }
+    .model-split > * { min-width: 0; }
+    .model-subsection + .model-subsection { margin-block-start: 1.5rem; }
+    .model-error { color: #932f25; background: #fff2ef; border: 1px solid #d5a097; border-radius: .5rem; padding: .7rem .8rem; margin-block: .6rem; }
+    .model-error[hidden] { display: none; }
+    .model-report[aria-busy="true"] { opacity: .56; }
+    .model-footer { padding-block: 1.25rem 2.75rem; border-top: 1px solid #d7d9cd; }
+    .model-footer ul { padding-inline-start: 1.2rem; }
+    .model-footer li { margin-block: .24rem; }
+    .model-only-print { display: none; }
+    @media (max-width: 740px) {
+      .model-split { grid-template-columns: 1fr; }
+      .model-nav a { font-size: .86rem; }
+    }
+    @media print {
+      .model-no-print { display: none !important; }
+      .model-only-print { display: block; }
+      .model-intro { padding-block: 0 .5rem; }
+      .model-section { margin-block: .8rem; }
+      .model-overview .metric, .cash-row, .model-section .section-head { break-inside: avoid; }
+      .model-section .section-head { break-after: avoid; }
+      .model-split { grid-template-columns: 1fr; }
+      .table-wrap[data-scroll] { overflow: visible; }
+      .table-wrap table { min-width: 0; }
+      .table-wrap :is(td, th) { padding: .22rem; font-size: 8pt; }
+      .table-wrap thead { display: table-header-group; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al simulador</a>
+  <header class="site-header model-no-print">
+    <div class="shell model-nav">
+      <a href="AV3_presentacion_ejecutiva.html"><strong>AV-3 Agroindustrial</strong></a>
+      <nav class="model-nav" aria-label="Secciones del simulador">
+        <a href="#supuestos">Supuestos</a>
+        <a href="#operacion">Operación</a>
+        <a href="#caja">Caja y deuda</a>
+        <a href="#escenarios">Escenarios</a>
+      </nav>
+      <button class="btn btn-outline" type="button" id="print-model">Imprimir</button>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="model-intro" aria-labelledby="model-title">
+      <span class="eyebrow">AV-3 Agroindustrial · Cúcuta</span>
+      <h1 id="model-title">Simulador financiero</h1>
+      <p>Explora cuánto pollo necesita el menú, cuánto aporta cada preparación y qué caja queda para una cuota. Los rendimientos y la demanda inicial son hipótesis editables.</p>
+      <p class="note" style="margin-top:1rem"><strong>Escenarios de referencia.</strong> La carta de lanzamiento de vasos, pollo entero y por presas, y alitas tiene el costeo pendiente. Las cifras de esta simulación corresponden a la configuración preliminar.</p>
+      <div class="scenario-toolbar model-no-print">
+        <div>
+          <div class="scenario-options" id="scenario-choices" role="group" aria-label="Cambiar escenario"></div>
+          <p class="muted" id="scenario-description"></p>
+        </div>
+        <button type="button" class="btn btn-outline" id="reset-model">Restablecer escenario</button>
+      </div>
+      <p class="model-only-print" id="scenario-print"></p>
+      <noscript><p class="model-error">Activa JavaScript para editar y calcular los escenarios.</p></noscript>
+    </section>
+
+    <section class="model-section model-overview" aria-labelledby="overview-title">
+      <div class="section-head">
+        <h2 id="overview-title">Resultado del escenario activo</h2>
+        <p class="muted">Mes estabilizado y flujo de los primeros 12 meses · COP</p>
+      </div>
+      <div id="overview" class="metric-grid model-report"></div>
+      <p class="note" id="overview-note"></p>
+      <p class="model-error" id="issues" hidden role="status"></p>
+    </section>
+
+    <section class="model-section model-no-print" id="supuestos" aria-labelledby="inputs-title">
+      <div class="section-head">
+        <h2 id="inputs-title">Supuestos editables</h2>
+        <p class="muted">Los cambios se calculan al ingresar valores válidos. Cambiar escenario carga sus supuestos iniciales.</p>
+      </div>
+      <form class="model-form" id="model-form" aria-labelledby="inputs-title" novalidate>
+        <fieldset class="panel">
+          <legend>Compras y operación</legend>
+          <div class="field-grid" id="operation-inputs"></div>
+        </fieldset>
+        <details class="panel" open>
+          <summary>Rendimiento y recetas</summary>
+          <p class="model-caption muted">La suma de rendimientos debe ser de 100 % o menos. La diferencia aparece como saldo de canal sin valorización.</p>
+          <div class="table-wrap" data-scroll tabindex="0" role="region" aria-label="Rendimiento y precio por corte">
+            <table>
+              <thead><tr><th scope="col">Corte</th><th scope="col">Rendimiento de canal (%)</th><th scope="col">Precio crudo (COP/kg)</th></tr></thead>
+              <tbody id="cut-inputs"></tbody>
+            </table>
+          </div>
+          <div class="field-grid" id="raw-inputs"></div>
+          <p class="model-caption muted">El porcentaje de venta en crudo se aplica a lo que sobra después de servir el menú. El supuesto inicial es 0 % y cualquier venta cruda está sujeta a confirmación sanitaria.</p>
+          <div class="table-wrap" data-scroll tabindex="0" role="region" aria-label="Precios, demanda y gramajes por producto">
+            <table>
+              <thead id="product-input-head"></thead>
+              <tbody id="product-inputs"></tbody>
+            </table>
+          </div>
+          <p class="model-caption muted">El costo adicional agrupa insumos de receta, empaque, mano de obra directa y otros variables por porción, además del pollo. Los gramajes son en crudo. El mes de inicio determina cuándo se habilita cada producto en el flujo de caja. La comisión efectiva se aplica a los ingresos del escenario.</p>
+        </details>
+        <details class="panel">
+          <summary>Capital de trabajo y crecimiento mensual</summary>
+          <div class="field-grid" id="cash-inputs"></div>
+          <p class="model-caption muted">Cada mes se aproxima como un período de 30 días. La reserva para impuestos es un supuesto de caja editable y las tasas aplicables quedan pendientes de determinar.</p>
+          <fieldset>
+            <legend>Demanda sobre el mes estabilizado (%)</legend>
+            <div class="ramp-grid" id="ramp-inputs"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Compra de aves sobre el mes estabilizado (%)</legend>
+            <div class="ramp-grid" id="purchaseRamp-inputs"></div>
+          </fieldset>
+        </details>
+        <details class="panel" open>
+          <summary>Financiación a simular</summary>
+          <div class="field-grid" id="loan-inputs"></div>
+          <p class="model-caption muted">En la gracia a capital se pagan intereses. Los términos ilustrativos son editables. El aporte personal aplica al escenario de obligación conjunta y cubre hasta el valor de la cuota.</p>
+          <div class="model-actions">
+            <button class="btn btn-outline" type="button" id="test-loan">Cargar ejemplo de cuota</button>
+            <button class="btn btn-outline" type="button" id="test-loan-grace">Probar plazo y gracia</button>
+            <button class="btn btn-outline" type="button" id="clear-loan">Quitar tasa y plazo</button>
+          </div>
+        </details>
+        <div class="model-actions">
+          <button class="btn" type="submit">Verificar supuestos</button>
+          <a href="#operacion">Ver resultados operativos ↓</a>
+        </div>
+        <p class="model-error" id="input-error" hidden role="alert"></p>
+      </form>
+    </section>
+
+    <section class="model-section model-report" id="operacion" aria-labelledby="operation-title">
+      <div class="section-head">
+        <h2 id="operation-title">Economía del mes estabilizado</h2>
+        <p class="muted" id="limiting-note"></p>
+      </div>
+      <div class="panel model-subsection">
+        <h3>Balance por corte</h3>
+        <p class="model-caption muted">Los kilos a cocina se expresan en peso crudo. El costo asignado por kg incorpora compra, recogida y despiece.</p>
+        <div class="table-wrap" data-scroll tabindex="0" role="region" aria-label="Balance de masa y costo por corte">
+          <table>
+            <thead><tr><th scope="col">Corte</th><th scope="col">Rendimiento (%)</th><th scope="col">Recibido (kg)</th><th scope="col">A cocina (kg)</th><th scope="col">Crudo vendido (kg)</th><th scope="col">Sin vender (kg)</th><th scope="col">Costo asignado / kg</th></tr></thead>
+            <tbody id="mass-rows"></tbody>
+            <tfoot id="mass-total"></tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="panel model-subsection">
+        <h3>Margen por preparación</h3>
+        <p class="model-caption muted">El margen unitario incluye pollo asignado, otros costos variables y comisión sobre la venta. Los fijos y el costo de canal sin recuperar se reflejan en el resultado del lote.</p>
+        <div class="table-wrap" data-scroll tabindex="0" role="region" aria-label="Costos y contribución por producto">
+          <table>
+            <thead><tr><th scope="col">Producto</th><th scope="col">Demanda estimada</th><th scope="col">Porciones atendidas</th><th scope="col">Ventas</th><th scope="col">Pollo / porción</th><th scope="col">Otros variables / porción</th><th scope="col">Margen / porción</th><th scope="col">Contribución</th></tr></thead>
+            <tbody id="product-rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel model-subsection">
+        <h3>Resultado del lote mensual</h3>
+        <div class="table-wrap" data-scroll tabindex="0" role="region" aria-label="Ingresos, costos y resultado de operación">
+          <table>
+            <thead><tr><th scope="col">Concepto</th><th scope="col">Monto mensual (COP)</th></tr></thead>
+            <tbody id="result-rows"></tbody>
+          </table>
+        </div>
+        <p class="model-caption muted">Se carga la compra completa del mes. El costo de canal sin recuperar es informativo y ya está incluido en compras.</p>
+      </div>
+    </section>
+
+    <section class="model-section model-report" id="caja" aria-labelledby="cash-title">
+      <div class="section-head">
+        <h2 id="cash-title">Caja y servicio de deuda</h2>
+        <p class="muted" id="loan-note"></p>
+      </div>
+      <div class="model-split">
+        <div class="panel">
+          <h3 id="cash-bars-title">Caja al cierre del mes</h3>
+          <div class="cash-bars" id="cash-bars" aria-labelledby="cash-bars-title"></div>
+        </div>
+        <div class="panel">
+          <h3>Arranque y financiación</h3>
+          <div class="table-wrap" data-scroll tabindex="0" role="region" aria-label="Resumen de financiación y caja">
+            <table>
+              <thead><tr><th scope="col">Concepto</th><th scope="col">Monto (COP)</th></tr></thead>
+              <tbody id="debt-rows"></tbody>
+            </table>
+          </div>
+          <p class="model-caption muted">La cuota máxima estimada es la cuota constante desde el primer mes que respeta el piso de caja durante 12 meses. Puede consumir parte de la reserva inicial.</p>
+        </div>
+      </div>
+      <div class="panel model-subsection">
+        <h3>Flujo mensual</h3>
+        <p class="model-caption muted">El flujo operativo de caja descuenta la reserva y el aumento del capital de trabajo. El cierre descuenta la parte de la cuota que se paga con AV-3.</p>
+        <div class="table-wrap" data-scroll tabindex="0" role="region" aria-label="Flujo de caja y saldo del préstamo por mes">
+          <table>
+            <thead><tr><th scope="col">Mes</th><th scope="col">Porciones</th><th scope="col">Ingresos</th><th scope="col">Capital de trabajo</th><th scope="col">Flujo operativo de caja</th><th scope="col">Cuota total</th><th scope="col">Cuota pagada por AV-3</th><th scope="col">Cierre de caja</th><th scope="col">Saldo deuda</th></tr></thead>
+            <tbody id="cash-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="model-section model-report" id="escenarios" aria-labelledby="scenario-title">
+      <div class="section-head">
+        <h2 id="scenario-title">Escenarios y sensibilidad</h2>
+        <p class="muted">Los escenarios predefinidos usan condiciones de financiación comunes. La sensibilidad toma los supuestos del escenario activo.</p>
+      </div>
+      <div class="panel model-subsection">
+        <h3>Comparación de escenarios predefinidos</h3>
+        <div class="table-wrap" data-scroll tabindex="0" role="region" aria-label="Comparación de escenarios predefinidos">
+          <table>
+            <thead><tr><th scope="col">Escenario</th><th scope="col">Porciones / mes</th><th scope="col">Resultado operativo</th><th scope="col">Caja mínima</th><th scope="col">Caja al mes 12</th><th scope="col">Cuota máxima AV-3</th></tr></thead>
+            <tbody id="scenario-rows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel model-subsection">
+        <h3>Impacto de cambios individuales</h3>
+        <div class="table-wrap" data-scroll tabindex="0" role="region" aria-label="Sensibilidad de la operación y la caja">
+          <table>
+            <thead><tr><th scope="col">Cambio frente al activo</th><th scope="col">Resultado operativo</th><th scope="col">Caja mínima</th><th scope="col">Caja al mes 12</th><th scope="col">Cuota máxima AV-3</th></tr></thead>
+            <tbody id="sensitivity-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="model-footer">
+      <h2>Referencias y alcance</h2>
+      <p class="muted">Modelo de prefactibilidad. Los gramajes, costos de transformación, demanda y gastos fijos iniciales son supuestos a contrastar con cotizaciones y mediciones.</p>
+      <ul id="model-sources"></ul>
+      <p class="model-caption muted" id="model-revision"></p>
+      <a class="model-no-print" href="AV3_presentacion_ejecutiva.html">Volver a la presentación de la propuesta</a>
+    </footer>
+  </main>
+  <!-- AV3:DATA -->
+  <!-- AV3:ENGINE -->
+  <!-- AV3:SCRIPT -->
+</body>
+</html>

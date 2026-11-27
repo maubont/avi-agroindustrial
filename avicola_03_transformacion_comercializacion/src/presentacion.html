@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AV-3 Agroindustrial · Propuesta de financiación</title>
+  <!-- AV3:CSS -->
+  <style>
+    .deck { --deck-olive: #314433; --deck-ink: #252923; --deck-muted: #565e51; --deck-rule: #dcdccf; --deck-paper: #fffef8; --deck-accent: #91621e; }
+    .deck .shell { max-width: 1200px; }
+    .deck .eyebrow { color: var(--deck-accent); }
+    .deck-identity { display: inline-flex; gap: 10px; align-items: center; font-weight: 750; color: var(--deck-olive); text-decoration: none; white-space: nowrap; }
+    .deck-identity b { display: inline-grid; place-items: center; min-width: 43px; height: 36px; padding: 0 7px; border: 1px solid var(--deck-olive); border-radius: 4px; font-size: 13px; }
+    .deck-nav { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+    .deck-nav a:not(.btn) { font-size: 14px; color: var(--deck-olive); text-decoration: none; }
+    .deck-nav a:hover { text-decoration: underline; }
+    .deck-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px 30px; padding-block: 14px; }
+    .deck-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: clamp(22px, 4vw, 66px); padding-block: clamp(32px, 6.2vw, 90px) 30px; }
+    .deck-hero-copy { align-self: center; }
+    .deck-hero h1, .deck .deck-section h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; line-height: 1.05; letter-spacing: -.04em; color: var(--deck-ink); }
+    .deck-hero h1 { margin: 12px 0 18px; max-width: 13ch; font-size: clamp(42px, 5.8vw, 82px); }
+    .deck-hero h1 span { display: block; color: var(--deck-olive); }
+    .deck-lead { max-width: 48ch; margin: 0 0 24px; font-size: clamp(16px, 1.7vw, 20px); color: var(--deck-muted); }
+    .deck-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 24px; color: var(--deck-muted); font-size: 14px; }
+    .deck-meta strong { color: var(--deck-ink); }
+    .deck-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .deck-photo { margin: 0; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100%; position: relative; overflow: hidden; border-radius: 16px; background: radial-gradient(ellipse at 65% 22%, #e8ce8d, transparent 57%), linear-gradient(143deg, #d9dfcc, #718263); color: #fff; isolation: isolate; }
+    .deck-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+    .deck-photo figcaption { margin: 0; padding: 9px 14px; font-size: 12px; background: linear-gradient(90deg, #202820ec, #202820ae); }
+    .deck-photo[data-image="missing"] { display: none; }
+    .deck-hero[data-image="missing"] { grid-template-columns: minmax(0, 1fr); }
+    .deck-hero[data-image="missing"] h1 { max-width: none; }
+    .deck-menu { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 18px; align-items: stretch; margin-top: 23px; }
+    .deck-menu[data-image="missing"] { grid-template-columns: minmax(0, 1fr); }
+    .deck-menu .deck-photo { min-height: 225px; }
+    .deck-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--deck-rule); margin-bottom: 8px; }
+    .deck-strip > div { padding: 19px clamp(10px, 2.8vw, 30px); }
+    .deck-strip > div + div { border-left: 1px solid var(--deck-rule); }
+    .deck-strip dd { margin: 0; }
+    .deck-strip strong { display: block; }
+    .deck-strip dt { font-size: 13px; color: var(--deck-muted); }
+    .deck-strip strong { color: var(--deck-olive); font-size: clamp(19px, 2.8vw, 32px); font-variant-numeric: tabular-nums; }
+    .deck-section { scroll-margin-top: 95px; padding-block: clamp(30px, 5vw, 67px); border-bottom: 1px solid var(--deck-rule); }
+    .deck .deck-section h2 { font-size: clamp(32px, 4.1vw, 56px); margin: 7px 0 15px; }
+    .deck-section h3 { margin: 0 0 7px; line-height: 1.2; color: var(--deck-ink); font-size: 19px; }
+    .deck-section p { margin: 0 0 12px; }
+    .deck-intro { color: var(--deck-muted); max-width: 69ch; }
+    .deck-cols, .deck-steps { display: grid; gap: 18px; margin-top: 23px; }
+    .deck-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deck-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .deck-cols > *, .deck-steps > * { min-width: 0; }
+    .deck-card { background: var(--deck-paper); border: 1px solid var(--deck-rule); border-radius: 11px; padding: clamp(15px, 2.7vw, 27px); }
+    .deck-card p:last-child, .deck-card ul:last-child { margin-bottom: 0; }
+    .deck-card ul { margin: 0; padding-left: 20px; }
+    .deck-card li + li { margin-top: 7px; }
+    .deck-card .eyebrow { margin: 0 0 8px; }
+    .deck-market { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: start; }
+    .deck-magnitude { margin: 7px 0; font-size: clamp(24px, 3.6vw, 38px); font-weight: 700; color: var(--deck-olive); line-height: 1.15; }
+    .deck-range { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--deck-rule); }
+    .deck-range figcaption { color: var(--deck-muted); font-size: 12px; margin-bottom: 6px; }
+    .deck-range-label { display: flex; justify-content: space-between; gap: 3px 12px; flex-wrap: wrap; font-size: 12px; }
+    .deck-range-track { height: 11px; border: 1px solid #d7d9ca; border-radius: 99px; background: #eeeee0; position: relative; margin: 4px 0 13px; min-width: 112px; }
+    .deck-range-track i { display: block; position: absolute; height: 9px; border-radius: 99px; background: #879b72; top: 0; }
+    .deck-range-track b { display: block; position: absolute; width: 3px; height: 15px; top: -3px; background: var(--deck-olive); }
+    .deck-data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .deck-data-table th, .deck-data-table td { padding: 9px 9px; border-bottom: 1px solid var(--deck-rule); vertical-align: top; }
+    .deck-data-table th { text-align: left; color: var(--deck-olive); }
+    .deck-data-table .number { text-align: right; white-space: nowrap; }
+    .deck-data-table tbody th { font-weight: 650; }
+    .deck-data-table caption { text-align: left; color: var(--deck-muted); margin-bottom: 7px; }
+    .deck-data-table tfoot th, .deck-data-table tfoot td { font-weight: 700; color: var(--deck-olive); }
+    .deck-callout { background: #edf0e5; border-left: 4px solid #839474; padding: 14px 17px; border-radius: 0 8px 8px 0; color: var(--deck-ink); }
+    .deck-callout p:last-child { margin-bottom: 0; }
+    .deck-cash-note { margin: 16px 0 0; }
+    .deck-debt-example { margin-top: 20px; }
+    .deck-debt-example h3 { margin-bottom: 10px; }
+    .deck-timing { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 25px; padding: 13px 0; border-block: 1px solid var(--deck-rule); }
+    .deck-timing strong, .deck-timing span { display: block; }
+    .deck-timing strong { font-size: 24px; color: var(--deck-olive); }
+    .deck-timing span { font-size: 13px; color: var(--deck-muted); }
+    .deck-reference-line { color: var(--deck-muted); font-size: 13px; margin: 9px 0 0; }
+    .deck-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 25px; margin: 16px 0; padding-left: 20px; }
+    .deck-sources a, .deck-reference-line a { color: var(--deck-olive); }
+    .deck-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-block: 20px 34px; color: var(--deck-muted); font-size: 13px; }
+    .deck .table-wrap { overflow-x: auto; }
+    .deck .deck-section table, .deck .deck-section .table-wrap { min-width: 0; }
+    .deck .deck-status { margin-top: 12px; }
+    @media (max-width: 850px) {
+      .deck-header-inner { flex-wrap: wrap; }
+      .deck-hero { grid-template-columns: 1fr; }
+      .deck-hero h1 { max-width: 17ch; }
+      .deck-photo { min-height: clamp(215px, 52vw, 420px); }
+      .deck-market, .deck-menu { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .deck-strip { grid-template-columns: 1fr; }
+      .deck-strip > div { padding: 12px 0; }
+      .deck-strip > div + div { border-left: 0; border-top: 1px solid var(--deck-rule); }
+      .deck-cols, .deck-steps, .deck-sources { grid-template-columns: 1fr; }
+      .deck-nav { gap: 8px 14px; }
+      .deck .deck-section table { font-size: 13px; }
+      .deck-data-table th, .deck-data-table td { padding: 8px 6px; }
+      .deck-strip strong { font-size: 23px; }
+    }
+    @media print {
+      @page { size: A4; margin: 13mm; }
+      .deck { background: #fff; font-size: 10pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .deck .shell { max-width: none; width: auto; padding: 0; margin: 0; }
+      .deck .site-header { position: static; background: #fff; border-bottom: 1px solid #b1b5aa; }
+      .deck .deck-nav, .deck .deck-actions, .deck .deck-print-hidden { display: none !important; }
+      .deck-hero { grid-template-columns: 1.05fr .95fr; gap: 6mm; padding: 8mm 0 5mm; }
+      .deck-hero h1 { font-size: 35pt; margin: 2mm 0 3mm; }
+      .deck-photo { min-height: 54mm; }
+      .deck .deck-section h2 { font-size: 25pt; }
+      .deck h2, .deck h3 { break-after: avoid; }
+      .deck-lead { font-size: 11pt; margin-bottom: 3mm; }
+      .deck-meta { margin-bottom: 0; }
+      .deck-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .deck-strip > div { border-top: 0 !important; padding: 3.5mm 3mm; }
+      .deck-strip strong, .deck-magnitude { font-size: 17pt; }
+      .deck-section { break-before: page; padding-block: 6mm; }
+      .deck-cols, .deck-steps { gap: 3mm; margin-top: 4mm; }
+      .deck-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .deck-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .deck-menu { grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 4mm; }
+      .deck-menu .deck-photo { min-height: 47mm; }
+      .deck-card { padding: 4mm; }
+      .deck-card, .deck-hero, .deck-strip, .deck-callout, .deck-data-table tr { break-inside: avoid; }
+      .deck-data-table th, .deck-data-table td { padding: 1.4mm 2mm; }
+      .deck-section .table-wrap { overflow: visible; }
+      .deck #operacion { font-size: 9.5pt; line-height: 1.42; }
+      .deck #operacion .deck-card, .deck #operacion .deck-callout { padding: 3mm; }
+      .deck #operacion .deck-status, .deck #operacion .deck-steps { margin-top: 2.5mm; }
+      .deck #operacion .deck-menu .deck-photo { min-height: 43mm; }
+      .deck #caja { font-size: 9.5pt; line-height: 1.4; }
+      .deck #caja p { margin-bottom: 2mm; }
+      .deck #caja .deck-card, .deck #caja .deck-callout { padding: 3mm; }
+      .deck #caja .deck-debt-example, .deck #caja .deck-cash-note { margin-top: 3mm; }
+      .deck #caja caption { padding: 2mm; margin-bottom: 1mm; }
+      .deck-footer { padding-block: 4mm; }
+    }
+  </style>
+</head>
+<body class="deck">
+  <header class="site-header">
+    <div class="shell deck-header-inner">
+      <a class="deck-identity" href="#inicio"><b>AV-3</b> Agroindustrial</a>
+      <nav class="deck-nav" aria-label="Presentación de AV-3">
+        <a href="#oportunidad">Oportunidad</a>
+        <a href="#operacion">Operación</a>
+        <a href="#inversion">Inversión</a>
+        <a href="#caja">Caja</a>
+        <a class="btn btn-outline" href="AV3_modelo_financiero_interactivo.html">Abrir simulador</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="inicio">
+    <section class="deck-hero" aria-labelledby="titulo">
+      <div class="deck-hero-copy">
+        <p class="eyebrow">Propuesta privada de financiación · Cúcuta</p>
+        <h1 id="titulo">Transformación avícola <span>para venta directa.</span></h1>
+        <p class="deck-lead">AV-3 compra pollo en canal, lo transforma en un menú de escala controlada y amplía la producción según las ventas, el margen y la caja.</p>
+        <div class="deck-meta">
+          <span>Para <strong data-value="lender">el prestamista</strong></span>
+          <span>Presenta <strong data-value="applicant">AV-3 Agroindustrial</strong></span>
+          <span data-value="date">—</span>
+        </div>
+        <div class="deck-actions">
+          <a class="btn" href="#inversion">Consultar uso de fondos</a>
+          <button type="button" class="btn btn-outline" data-print>Imprimir / PDF</button>
+        </div>
+      </div>
+      <figure class="deck-photo">
+        <img src="%%AV3_HERO%%" alt="Pollo broaster dorado con papas y salsa en un plato de cerámica" width="1672" height="941" fetchpriority="high">
+        <figcaption>Imagen gastronómica conceptual generada para la propuesta.</figcaption>
+      </figure>
+    </section>
+
+    <dl class="deck-strip" aria-label="Resumen de financiación">
+      <div><dt>Solicitud conversada</dt><dd><strong data-value="total">—</strong></dd></div>
+      <div><dt>Inversión productiva AV-3</dt><dd><strong data-value="business">—</strong></dd></div>
+      <div><dt>Compromisos personales</dt><dd><strong data-value="personal">—</strong></dd></div>
+    </dl>
+
+    <section class="deck-section" id="oportunidad" aria-labelledby="titulo-oportunidad">
+      <p class="eyebrow">Oportunidad en Cúcuta</p>
+      <h2 id="titulo-oportunidad">El precio de compra abre espacio para transformar</h2>
+      <p class="deck-intro">La comparación empieza por una presentación equivalente y se completa con logística, frío, mano de obra y merma. El rendimiento por corte se medirá después, cuando sea posible realizar el ensayo.</p>
+      <div class="deck-cols deck-market">
+        <article class="deck-card">
+          <p class="eyebrow">Oferta informada · Cotización pendiente</p>
+          <h3 data-value="supplierPresentation">Pollo en canal</h3>
+          <p class="deck-magnitude" data-value="supplierRange">—</p>
+          <p><strong data-value="supplierWeight">—</strong> de peso de trabajo por ave. A ese peso, la compra representa <strong data-value="birdRange">—</strong> por ave antes de la recogida, el frío y la transformación.</p>
+          <p>La recogida directa se costea por viaje y se reparte entre las aves recibidas. La referencia se actualizará con peso neto, temperatura, disponibilidad y condiciones de pago.</p>
+          <figure class="deck-range" data-compare-chart hidden>
+            <figcaption>Rangos para pollo entero sin vísceras · COP/kg desde cero</figcaption>
+          </figure>
+        </article>
+        <div class="deck-card">
+          <h3>Cenabastos · Precios mayoristas verificados</h3>
+          <div class="table-wrap">
+            <table class="deck-data-table">
+              <caption>Rango y promedio en COP por kg. DANE–SIPSA, 14–20 de noviembre de 2026.</caption>
+              <thead><tr><th scope="col">Producto</th><th scope="col" class="number">Rango</th><th scope="col" class="number">Promedio</th></tr></thead>
+              <tbody data-market-body></tbody>
+            </table>
+          </div>
+          <p class="deck-reference-line" data-market-source></p>
+        </div>
+      </div>
+      <p class="deck-callout deck-status">La marca de consumo competirá con recetas estandarizadas, porciones claras y atención directa. Los precios de menús locales sirven como referencia de formato y canal, mientras la demanda de AV-3 se valida con pedidos pagados.</p>
+    </section>
+
+    <section class="deck-section" id="operacion" aria-labelledby="titulo-operacion">
+      <p class="eyebrow">Operación y crecimiento</p>
+      <h2 id="titulo-operacion">Repetir un lote antes de aumentar capacidad</h2>
+      <p class="deck-intro">AV-3 gestionará compras, producción, inventario y caja. La marca comercial Papafarra atenderá al consumidor por carta digital y WhatsApp comercial (+57 322 746 2629), con domicilio en Cúcuta según barrio o recogida en punto y pagos por Nequi, Bre-B y cuenta de ahorros.</p>
+      <div class="deck-menu">
+        <article class="deck-card">
+          <h3>Salchipapas en vaso</h3>
+          <p>La Clásica lleva papa criolla amarilla, salchicha y salsa. La Broaster agrega trocitos de pollo apanado.</p>
+          <div class="table-wrap">
+            <table class="deck-data-table">
+              <thead><tr><th scope="col">Tamaño</th><th scope="col" class="number">Clásica</th><th scope="col" class="number">Broaster</th></tr></thead>
+              <tbody data-launch-cups></tbody>
+            </table>
+          </div>
+          <p class="deck-status">Precios de lanzamiento aprobados en COP. La tercera receta queda en desarrollo como una única presentación familiar y el costeo por receta sigue pendiente de medición.</p>
+        </article>
+        <figure class="deck-photo">
+          <img src="%%AV3_MENU%%" alt="Salchipollo, tiras de pollo y alitas servidos en platos separados" width="1536" height="1024">
+          <figcaption>Imagen conceptual. La salchipapa del menú se sirve en vaso.</figcaption>
+        </figure>
+      </div>
+      <div class="deck-cols">
+        <article class="deck-card">
+          <h3>Pollo broaster</h3>
+          <p>Reservar primero las canales comprometidas para venta entera antes de porcionar las demás.</p>
+          <div class="table-wrap">
+            <table class="deck-data-table">
+              <thead><tr><th scope="col">Presentación</th><th scope="col" class="number">Precio</th></tr></thead>
+              <tbody data-launch-broaster></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="deck-card">
+          <h3>Alitas en salsa</h3>
+          <p>Cuatro salsas: <span data-value="wingSauces"></span></p>
+          <div class="table-wrap">
+            <table class="deck-data-table">
+              <thead><tr><th scope="col">Porción</th><th scope="col" class="number">Precio</th></tr></thead>
+              <tbody data-launch-wings></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+      <div class="deck-steps">
+        <article class="deck-card">
+          <p class="eyebrow">Arranque</p>
+          <h3>Cocina bajo pedido</h3>
+          <p>Lanzar vasos Clásica y Broaster, pollo broaster (1/4, 1/2 y entero) y alitas (6, 12 y 24 piezas). Comprar a proveedor externo y registrar pedidos, rendimientos y tiempos desde el primer día.</p>
+          <p><strong>Antes de operar</strong> · Verificar alcance sanitario y disponibilidad de cocina, frío y abastecimiento.</p>
+        </article>
+        <article class="deck-card">
+          <p class="eyebrow">Ampliación</p>
+          <h3>Más tandas y una receta familiar</h3>
+          <p>Medir el despiece, la cocción y la demanda por formato. Diseñar una tercera receta en una sola presentación familiar cuando el menú inicial tenga rotación.</p>
+          <p><strong>Para avanzar</strong> · Pedidos pagados repetibles, contribución positiva y balance de masa conciliado.</p>
+        </article>
+        <article class="deck-card">
+          <p class="eyebrow">Integración</p>
+          <h3>Abastecimiento con AV-2</h3>
+          <p>Evaluar un lote propio y después ingresos de 300 aves cada 15 días. La venta de pechuga por kilo y la rotación en cocina definirán el tamaño y la frecuencia sostenibles.</p>
+          <p><strong>Para avanzar</strong> · Demanda semanal estable, suministro verificable y ruta sanitaria según la actividad.</p>
+        </article>
+      </div>
+      <p class="deck-callout deck-status">La venta de cortes frescos es una alternativa de expansión. Su alcance sanitario se confirma antes de comprometer adecuaciones o habilitar ingresos de esa línea en el presupuesto.</p>
+    </section>
+
+    <section class="deck-section" id="inversion" aria-labelledby="titulo-inversion">
+      <p class="eyebrow">Uso de fondos</p>
+      <h2 id="titulo-inversion">Qué financiaría la puesta en marcha</h2>
+      <p class="deck-intro">La distribución de los recursos productivos es preliminar y se ajustará con cotizaciones. La caja para inventario y reservas permanece disponible hasta que el flujo registre su salida.</p>
+      <div class="deck-cols deck-market">
+        <article class="deck-card">
+          <h3>Recursos de AV-3</h3>
+          <p class="deck-magnitude" data-value="business">—</p>
+          <div class="deck-timing">
+            <div><strong data-value="upfront">—</strong><span>Gasto inicial estimado</span></div>
+            <div><strong data-value="initialCash">—</strong><span>Caja remanente al arranque</span></div>
+          </div>
+          <p class="deck-status">Los <strong data-value="personal">—</strong> para compromisos personales se presentan por separado y quedan fuera de la caja productiva. La obligación final, la tasa, el plazo y el inicio de pagos se definirán al negociar.</p>
+        </article>
+        <div class="deck-card">
+          <h3>Presupuesto preliminar de AV-3</h3>
+          <div class="table-wrap">
+            <table class="deck-data-table">
+              <thead><tr><th scope="col">Concepto</th><th scope="col" class="number">Presupuesto COP</th></tr></thead>
+              <tbody data-budget-body></tbody>
+              <tfoot><tr><th scope="row">Total productivo</th><td class="number" data-value="budgetTotal">—</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="deck-section" id="caja" aria-labelledby="titulo-caja">
+      <p class="eyebrow">Escenarios y capacidad de pago</p>
+      <h2 id="titulo-caja">La cuota debe caber en la caja</h2>
+      <p class="deck-intro"><strong>Simulación de referencia.</strong> Estas cifras corresponden a la configuración preliminar anterior y requieren recalcularse con la carta de lanzamiento, los costos por presentación y la nueva mezcla de ventas.</p>
+      <p class="deck-intro">El rendimiento inicial usa proporciones de una referencia técnica Ross 308 AP convertidas a peso en canal. Los resultados se actualizarán con el pesaje del proveedor y las ventas del piloto.</p>
+      <div class="deck-card">
+        <div class="table-wrap">
+          <table class="deck-data-table">
+            <caption>Escenarios ilustrativos. Resultado mensual estabilizado y caja proyectada durante 12 meses, antes de deuda.</caption>
+            <thead><tr><th scope="col">Escenario</th><th scope="col" class="number">Porciones/mes</th><th scope="col" class="number">Resultado operativo</th><th scope="col" class="number">Caja mínima</th></tr></thead>
+            <tbody data-scenarios-body></tbody>
+          </table>
+        </div>
+        <div class="deck-callout deck-cash-note">
+          <p data-value="cashNote">—</p>
+          <p data-value="runRateNote">—</p>
+        </div>
+        <section class="deck-debt-example" data-debt-example hidden aria-labelledby="titulo-deuda">
+          <h3 id="titulo-deuda">Cuota ilustrativa con las dos estructuras</h3>
+          <div class="table-wrap">
+            <table class="deck-data-table">
+              <caption data-value="debtExampleTerms">—</caption>
+              <thead><tr><th scope="col">Estructura simulada</th><th scope="col" class="number">Cuota mensual</th><th scope="col" class="number">Caja mínima en 12 meses</th></tr></thead>
+              <tbody data-debt-body></tbody>
+            </table>
+          </div>
+          <p class="deck-status" data-value="debtReadout"></p>
+          <p class="deck-status" data-value="alternativeReadout" hidden></p>
+        </section>
+      </div>
+      <p class="deck-status">Al negociar, documentar monto, destino, tasa, plazo, primera cuota y seguimiento. Si se pacta una obligación conjunta, el simulador permite distinguir la capacidad estimada de AV-3 del aporte personal que haría falta.</p>
+      <div class="deck-actions"><a class="btn" href="AV3_modelo_financiero_interactivo.html">Probar supuestos y cuota</a></div>
+    </section>
+
+    <section class="deck-section" id="evidencia" aria-labelledby="titulo-evidencia">
+      <p class="eyebrow">Soportes y próximos hitos</p>
+      <h2 id="titulo-evidencia">Qué respaldará la decisión</h2>
+      <div class="deck-cols">
+        <article class="deck-card">
+          <h3>Antes de acordar el préstamo</h3>
+          <ul>
+            <li>Solicitar cotización escrita de canal, peso, pago y frecuencia.</li>
+            <li>Levantar el inventario existente y cotizar equipos, frío y adecuaciones.</li>
+            <li>Confirmar la actividad inicial con la Secretaría de Salud de Cúcuta.</li>
+            <li>Simular las condiciones propuestas y revisar caja mínima y cuota.</li>
+          </ul>
+        </article>
+        <article class="deck-card">
+          <h3>Durante el arranque</h3>
+          <ul>
+            <li>Pesar una muestra de canales y conciliar cortes, recortes y merma.</li>
+            <li>Fijar gramajes y registrar pérdidas de cocción y costo por receta.</li>
+            <li>Medir ventas pagadas, contribución y pedidos que la cocina puede atender.</li>
+            <li>Actualizar el presupuesto y rendir cuentas del uso de fondos.</li>
+          </ul>
+        </article>
+      </div>
+      <ul class="deck-sources" data-sources aria-label="Fuentes de consulta"></ul>
+    </section>
+
+    <noscript><p class="deck-callout">Activa JavaScript para mostrar los montos, el presupuesto y la simulación de caja de esta propuesta.</p></noscript>
+  </main>
+  <footer class="shell deck-footer">
+    <span>AV-3 Agroindustrial · Documento privado de trabajo</span>
+    <span><span data-value="revision">—</span> · <span data-value="date">—</span></span>
+  </footer>
+  <!-- AV3:DATA -->
+  <!-- AV3:ENGINE -->
+  <!-- AV3:SCRIPT -->
+</body>
+</html>

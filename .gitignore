@@ -9,3 +9,5 @@ avicola_app/data/
 *.log
 __pycache__/
 .venv/
+.qoder/
+sites/

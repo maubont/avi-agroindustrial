@@ -1,5 +1,7 @@
 # Planta de Concentrados — Pollo de engorde en harina (Cúcuta, Norte de Santander)
 
+Para continuar el desarrollo en otro chat o IDE, abre el [contexto vivo del proyecto](PROJECT_CONTEXT.md) y las [instrucciones para agentes](AGENTS.md).
+
 Proyecto para montar una planta de alimento balanceado **en harina (mash)** para pollo de engorde en las etapas de **crecimiento y finalización (día 21 → sacrificio)**. Esas etapas no necesitan peletizadora, lo que mantiene la línea sencilla, barata y con poca energía. El **aceite crudo de palma** de la extractora es la fuente de energía.
 
 ## Portafolio de Proyectos ([`TABLERO_SEGUIMIENTO.md`](TABLERO_SEGUIMIENTO.md))
@@ -9,10 +11,11 @@ Proyecto para montar una planta de alimento balanceado **en harina (mash)** para
 ### División Avícola (Foco Actual)
 1. **Proyecto Avícola 1 (`AV-1`) · Plan Financiero y Simulador de Rentabilidad Avícola:** [`Resumen_Ejecutivo_AV1.md`](avicola_01_plan_financiero/Resumen_Ejecutivo_AV1.md) · [`AV1_Plan_Financiero_Avicola.xlsx`](avicola_01_plan_financiero/AV1_Plan_Financiero_Avicola.xlsx)
 2. **Proyecto Avícola 2 (`AV-2`) · Operación Activa en Granja — Lotes 1 a 3 (Nov 2026 – Ene 2027):** [`Plan_Ejecutivo_y_Auditoria_AV2.md`](avicola_02_operacion_granja/Plan_Ejecutivo_y_Auditoria_AV2.md) · [`AV2_Operacion_Granja_Lotes_1_a_3.xlsx`](avicola_02_operacion_granja/AV2_Operacion_Granja_Lotes_1_a_3.xlsx)
+3. **Proyecto Avícola 3 (`AV-3`) · Transformación y comercialización avícola:** [Alcance, modelo y estado](avicola_03_transformacion_comercializacion/README.md).
 
 ### Proyectos Industriales Hermanos
-3. **Proyecto Industrial `IND-ALIM` · Planta de Concentrado de Pollo en Molienda Gruesa (`RL L09`):** [`docs/`](docs/) y [`modelo/`](modelo/)
-4. **Proyecto Industrial `IND-PALMA` · Biorrefinerías de Palma de 2 y 4 t RFF/h + Puente Coopar:** [`proyecto_extractora/README.md`](proyecto_extractora/README.md)
+1. **Proyecto Industrial `IND-ALIM` · Planta de Concentrado de Pollo en Molienda Gruesa (`RL L09`):** [`docs/`](docs/) y [`modelo/`](modelo/)
+2. **Proyecto Industrial `IND-PALMA` · Biorrefinerías de Palma de 2 y 4 t RFF/h + Puente Coopar:** [`proyecto_extractora/README.md`](proyecto_extractora/README.md)
 
 ## Estado Proyecto 1: Planta de Concentrados (12-nov-2026)
 

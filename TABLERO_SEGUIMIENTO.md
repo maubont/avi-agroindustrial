@@ -1,6 +1,6 @@
 # Tablero Maestro de Seguimiento del Portafolio
 
-Centro de control para hacer seguimiento a **las dos divisiones del portafolio**, separando con total claridad el negocio **Avícola activo (foco actual: `AV-1` y `AV-2`)** de los proyectos industriales hermanos (**`IND-ALIM`** Planta de Concentrados e **`IND-PALMA`** Biorrefinerías de Palma + Puente Biotecnológico Coopar).
+Centro de control de la división avícola (`AV-1`, `AV-2` y `AV-3`) y los proyectos industriales hermanos (`IND-ALIM` e `IND-PALMA`).
 
 ---
 
@@ -74,6 +74,12 @@ flowchart LR
 | **AV-2.1 Lote 1 (`600` Ross 308 AP · `42d`)** | 🟢 Alojada `2026-11-13` | Pollito **`$4.500/ave`** (`$2,70M`); calculadora 6 sem = `4.445 g/ave` (`67` ppto. / `68` bodega vs `54` iniciales = **`+13` b. / `+$1.228.200`**); sacrificio `$873k`. | - [ ] Registrar bitácora (Hoja 4) y pesajes semanales `d7..d42` (Hoja 5).<br>- [ ] Comprar **`+5` bultos de Nutrepollo** antes de terminar Semana 3 y `+8` a `+9` bultos Broiler Dorado. | Salida `42d`: **`2026-12-24`** (`~2,47 kg` c/m) · Costo **`$6.303/kg` vivo · `$8.247/kg` canal** · Util. **`$4.677.666`** (`28,3%`). |
 | **AV-2.2 Lote 2 (`800` Pollos, `+10d` · `42d`)** | 🟠 Por encasetar `2026-11-23` | Proveedor directo Bucaramanga **`$3.200/ave`** (`$2.560.000`, `-$140k` menos que 600 a `$4.500`); `89` bultos; sacrificio `$1.500/ave` (`$1.164k`). | - [ ] Confirmar entrega en B/manga e instalar división térmica + equipo para Lote 2 antes del `23-nov`.<br>- [ ] Digitar **m² útiles reales** en `1_Plan_3_Lotes_y_Capacidad!B42` (mínimo `275–300 m²`). | Salida `42d`: **`2027-01-03`** · Costo **`$5.677/kg` vivo · `$7.488/kg` canal** · Util. **`$7.692.289`** (`34,9%`). |
 | **AV-2.3 Lote 3 (`800` Pollos, Meta `15-ene` · `42d`)** | 🟡 Reservar `2026-11-25` | Ingreso **`2026-12-05`** (`04-dic` si ayuna `10-12 h` antes de sacrificio temprano) -> salida **`2027-01-15`**; pico **`2.200` aves (`3,98 t`)** del `05-dic` al `24-dic`. | - [ ] Reservar incubadora B/manga máximo **`25-nov`**. <br>- [ ] Asegurar caja líquida **`$31.212.600`** (pico Sem 7 antes de cobrar Lote 1 el `24-dic`) y cortinas/criadoras (`4` criadoras, `~80` comederos). | Consolidado 3 Lotes: **`$20.062.243`** util. · Caja final post 4m arriendo (`$3,0M`): **`+$19.312.243`**. |
+
+---
+
+## PROYECTO AVÍCOLA 3 (`AV-3`) · Transformación y comercialización
+
+La primera fase comprende la propuesta de financiación y el simulador de escenarios. La validación de abastecimiento y rendimiento propio sigue pendiente. [Estado de AV-3](avicola_03_transformacion_comercializacion/PROJECT_STATE.md)
 
 ---
 
